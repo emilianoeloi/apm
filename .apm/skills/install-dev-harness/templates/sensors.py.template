@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Sensor portátil: roda, em ordem, pytest, o gherkin-sensor e (se houver front) npm test.
+
+Uso: python scripts/harness/sensors.py
+Código de saída: 0 só se todos os passos aplicáveis passarem.
+"""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+
+
+def python_do_projeto() -> str:
+    for candidato in (
+        RAIZ / ".venv" / "Scripts" / "python.exe",  # Windows
+        RAIZ / ".venv" / "bin" / "python",  # Linux e macOS
+    ):
+        if candidato.exists():
+            return str(candidato)
+    return sys.executable
+
+
+def executar(rotulo: str, comando: list[str], cwd: Path) -> int:
+    print(f"== {rotulo}: {' '.join(comando)}", flush=True)
+    return subprocess.run(comando, cwd=cwd).returncode
+
+
+def main() -> int:
+    py = python_do_projeto()
+    passos = [
+        ("pytest", [py, "-m", "pytest", "-q"], RAIZ),
+        ("gherkin", [py, str(RAIZ / "scripts" / "harness" / "gherkin-sensor.py")], RAIZ),
+    ]
+    web = RAIZ / "web"
+    if (web / "package.json").exists():
+        if not (web / "node_modules").exists():
+            print("ERRO: web/node_modules ausente; rode 'npm install' em web/ antes dos sensores.")
+            return 1
+        npm = "npm.cmd" if os.name == "nt" else "npm"
+        passos.append(("front", [npm, "test"], web))
+    falhas = 0
+    for rotulo, comando, cwd in passos:
+        if executar(rotulo, comando, cwd) != 0:
+            print(f"FALHOU: {rotulo}")
+            falhas += 1
+    return 1 if falhas else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

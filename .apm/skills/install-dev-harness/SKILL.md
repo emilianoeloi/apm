@@ -12,7 +12,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob
 license: MIT
 metadata:
   author: exported-from-uimaker-adk
-  version: "2.2"
+  version: "2.3"
 ---
 
 # Skill — Install Dev Harness (APM + OpenSpec + OpenSPDD)
@@ -327,3 +327,65 @@ Aprendido ao instalar o harness num segundo projeto consumidor (app web estátic
 - **Hooks duplicados:** depois do `apm install`, o `.claude/settings.json` pode receber grupos de hook idênticos (mesmo matcher e mesmo comando). Avise e pare. Só com o ok do humano, remova as duplicatas e confira o diff.
 - **Arquivos implantados e troca de branch:** trocar de branch pode apagar do disco arquivos implantados que a outra branch ainda versiona. Depois, rode `apm install` e confira os hooks.
 - **Fase proposal:** o hook de fase bloqueia `git merge` (inclusive `merge-tree` e `merge-base`). Traga a main com a fase em `apply` ou `done`, ou numa worktree.
+
+## Atualizar um projeto que versionou os arquivos implantados
+
+Sintoma: o `apm install` falha com `no trustworthy local deployment baseline`. Causa: as pastas que o
+próprio `apm install` implanta (skills, agentes e comandos, como `.claude/skills/`, `.claude/agents/`,
+`.claude/commands/` e equivalentes de outros hosts) estão no git, e o apm não confia nessa base local.
+
+Correção, nesta ordem:
+
+1. Tire as pastas implantadas do índice, sem apagar do disco: `git rm -r --cached <pasta>` para cada uma.
+2. Mova a pasta antiga para **fora do projeto** (por exemplo, para a pasta temporária do sistema).
+   Nunca use `rm -rf`: se algo der errado, a cópia antiga é o caminho de volta.
+3. Rode `apm install` de novo e confira os hooks do `.claude/settings.json` (duplicatas, ver acima).
+4. Ponha as pastas implantadas no `.gitignore` para que não voltem ao git.
+5. Registre a remoção do índice e o `.gitignore` num commit.
+
+## `sensors_command` portátil
+
+O `sensors_command` deve rodar igual em Windows, Linux e macOS. Um comando de shell encadeado quebra
+na troca de máquina (caminho do venv, `npm` vs `npm.cmd`). Prefira um único script Python,
+`scripts/harness/sensors.py`, e aponte o `sensors_command` para ele (`python scripts/harness/sensors.py`).
+
+O script roda, em ordem:
+
+1. `pytest`, com o Python do projeto: `.venv/Scripts/python.exe`, depois `.venv/bin/python`, senão
+   `sys.executable`;
+2. o `gherkin-sensor.py`;
+3. se houver front, `npm test` em `web/` (`npm.cmd` no Windows). Sem `web/node_modules`, falha com
+   mensagem clara em vez de um erro obscuro do npm.
+
+Todos os passos rodam mesmo se um falhar, e o código de saída é diferente de zero se algum falhou. O
+código completo está em `templates/sensors.py.template`; copie para `scripts/harness/sensors.py` e
+ajuste os passos ao projeto (sem front, o passo 3 some sozinho).
+
+## Armadilhas do gate de fase
+
+- **Em fase `proposal`, o hook avalia o comando inteiro.** `set apply && git commit ...` na mesma
+  chamada é bloqueado, porque a fase ainda é `proposal` quando o hook lê o comando. Separe em chamadas:
+  primeiro `phase_cli.py set apply <change>`, depois o `git commit`.
+- **Qualquer escrita fora de `openspec/`, `spdd/` e `.harness/` é bloqueada na `proposal`**, inclusive
+  trabalho não relacionado à change (um ajuste de README, um script solto). Termine ou pause a change,
+  ou faça o trabalho avulso em outra worktree ou numa sessão com a fase `done`.
+- **Os agentes `sdlc-*` só ficam disponíveis numa sessão aberta DEPOIS do `apm install`.** Quem rodou o
+  install na mesma sessão não os enxerga; abra uma sessão nova antes de disparar o planner.
+
+## Sugestão de permissões: o modo autônomo não substitui as regras do host
+
+O modo autônomo do projeto descreve o que o agente pode fazer segundo as regras do projeto. Ele **não**
+substitui as regras de permissão do host (Claude Code e outros): se o host negar `git push` ou
+`git merge`, o agente para, mesmo em modo autônomo. Quando o humano quiser autonomia nessa parte, documente
+no projeto uma regra de permissão por branch em `.claude/settings.json`, restrita à branch da funcionalidade:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(git push origin <branch-da-funcionalidade>)"]
+  }
+}
+```
+
+Uma regra por branch (`<branch-da-funcionalidade>`), nunca um `git push *` aberto, e nunca para a
+`main`. O humano revisa e aprova a regra; o agente não edita a própria permissão.
