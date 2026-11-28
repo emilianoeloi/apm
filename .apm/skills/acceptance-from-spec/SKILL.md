@@ -4,7 +4,7 @@ description: Use na fase apply, antes de implementar uma Operation que realiza u
 license: MIT
 metadata:
   author: Emiliano Barbosa
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Skill — Aceitação a partir da spec (teste primeiro, por cenário)
@@ -112,6 +112,21 @@ nem o ligue por `Spec:`. Liste à parte os extras anotados, os herdados (informa
 - **Vermelho de módulo que ainda não existe.** `ERR_MODULE_NOT_FOUND` prova só a ausência do módulo, não a asserção de cada cenário, e criar um stub no projeto é proibido. Para contar falhas por asserção, copie o projeto para uma pasta temporária fora do repositório, ponha lá um módulo descartável cujas funções devolvam `undefined` e rode os testes na cópia: o vermelho vem das asserções, e a cópia some. Relate os dois vermelhos (módulo ausente e por asserção) e diga que o segundo foi na cópia.
 - **Teste que espera "vazio" passa com o stub.** Cenários cujo `Então` é lista vazia, `null` ou mensagem em branco passam mesmo com o stub descartável; eles só provam algo junto com um caso que exija conteúdo. Diga quais passaram no vermelho e por quê.
 
+## Migrar testes entre stacks
+
+Quando uma change troca a stack (por exemplo, do framework de testes antigo para o novo) e os títulos de
+cenário e de requisito se repetem entre o requisito antigo (que sai) e o novo (que entra), cada teste
+migrado leva **duas** linhas `Spec:`: a do requisito antigo e a do novo. As duas ficam até o `archive`;
+só então a antiga some junto com o requisito `REMOVED`. Com uma linha só, o `spec-trace` aponta o
+cenário do outro lado como sem teste ou o teste como órfão.
+
+## Provas só de navegador
+
+Há checks que nenhum teste de componente prova: foco real, rolagem, quebra de palavra e atributos que o
+DOM não recebe. Para eles, o teste de componente passar não vale como aceitação. Ou o check também tem
+vermelho provado (script no navegador que falha antes do código e passa depois, com comando e contagem),
+ou o desvio de TDD é **declarado** no relatório: qual cenário ficou sem vermelho, por quê, e qual prova
+de navegador (verde) o cobre.
 ## Limites
 
 - Escreva só em `code_prefixes`. Não instale ferramenta, não mude fase, canvas, spec nem hooks.
