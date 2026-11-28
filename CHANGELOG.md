@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/emilianoeloi/apm/compare/v2.3.0...v2.4.0) (2026-11-28)
+
+
+### Features
+
+* skills da retrospectiva de adoção V2 e troca para RN web ([#51](https://github.com/emilianoeloi/apm/issues/51)) ([d370800](https://github.com/emilianoeloi/apm/commit/d370800a7b4d6afeb16e676d4ae6e7a2d9748795))
+
 ## [2.3.0](https://github.com/emilianoeloi/apm/compare/v2.2.0...v2.3.0) (2026-11-27)
 
 
