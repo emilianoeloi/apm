@@ -83,6 +83,21 @@ No fechamento da feature (status do projeto ou nota de release), uma linha por s
 Skills: <skill> atualizado (<o que>) · <skill> criado (<por quê>) · nada a mudar em <skill>
 ```
 
+## Exemplo — entrega sem código
+
+Uma frente entrega um artefato que outra equipe integra. Use o diff, o
+checklist de entrega e o PR como evidências. Registre responsável, resultado
+e referência para cada verificação:
+
+- Artefato: formato e limites do contrato, verificados por quem entregou.
+- Integração no produto: resultado ou pendência sob responsabilidade de quem consome.
+- Validação no ambiente alvo: resultado ou pendência com responsável.
+
+O merge comprova a entrega ao repositório. Se o contrato exigir uma
+validação antes da próxima entrega, registre a condição e seu responsável.
+O procedimento de coordenação cabe no pacote público. O procedimento
+específico de ferramenta ou plataforma cabe no pacote de domínio.
+
 ## Armadilhas
 
 - Transformar a retrospectiva em cerimônia longa: se nada foi aprendido, diga "nada a mudar" e pare.
