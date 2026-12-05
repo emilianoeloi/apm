@@ -128,6 +128,30 @@ Para um projeto novo (qualquer stack):
 | PRs sempre reprovam no mesmo tipo de erro | Falta sensor rápido (pre-commit) — o erro só é pego tarde, no CI ou na revisão humana | Adicione o check em pre-commit/hook local |
 | Agente repete o mesmo erro em sessões diferentes | Guia inferencial ausente ou fraco (não estava no arquivo raiz) | Adicione o guia com exemplo concreto |
 | Sensores lentos bloqueando o desenvolvedor local | Sensor pesado demais para pre-commit | Mova para CI, deixe só os sensores <5s localmente |
+| PR aprova "de olho" uma métrica que só um ambiente ausente (aparelho físico, produção) mediria de verdade | Falta visibilidade do sensor no PR/MR: o resultado só existe em prosa escrita pelo agente | Cole a saída bruta e estruturada do sensor (JSON de uma linha, log relevante) no corpo do PR/MR — ver seção abaixo |
+
+## Visibilidade do sensor no PR/MR quando falta o ambiente real
+
+Um sensor por proxy (emulador no lugar do aparelho físico, ambiente de teste no lugar de
+produção, amostra sintética no lugar do dado real) só vale alguma coisa para quem revisa se o
+resultado chega **íntegro** até o PR/MR — não resumido em prosa pelo agente que o rodou.
+
+- **Sintoma:** o PR descreve o resultado só em texto corrido ("ficou em X, sem regressão") e quem
+  revisa não tem como conferir sem repetir a medição ou abrir outro sistema (Drive, planilha, CI
+  log, dashboard). Prosa pode arredondar o número, esconder um "aprovado: false" ou simplesmente
+  estar errada.
+- **Ação:** o script/sensor que mede deve emitir, ao final, uma linha estruturada de resultado
+  (JSON de uma linha é o formato mais fácil de colar sem reformatar) com pelo menos: o ambiente
+  usado, o que foi medido, o número e um campo booleano explícito de aprovação/veredito. O passo
+  que abre o PR cola essa linha **por completo** numa seção própria do corpo (dentro do "Test
+  plan" ou numa seção "Medição"), nunca parafraseada.
+- Isso não substitui a verificação no ambiente real quando ela é o critério final de um
+  gate/Portão — só documenta com transparência que um proxy foi usado, com que número, e deixa
+  óbvio se ficou abaixo do próprio critério do proxy. A verificação no ambiente real, quando
+  acontecer, entra como atualização do mesmo PR/MR ou de um registro que o referencia.
+- Vale também quando o projeto guarda progresso fora do Git (Drive, Notion, planilha): o registro
+  pode continuar existindo lá, mas o PR/MR é o que quem revisa abre primeiro — duplicar o dado
+  bruto no PR evita que a decisão de merge dependa de abrir um segundo sistema.
 
 ## Saída esperada
 
