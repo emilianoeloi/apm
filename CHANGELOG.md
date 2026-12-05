@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/emilianoeloi/apm/compare/v2.4.0...v2.5.0) (2026-12-05)
+
+
+### Features
+
+* **dev-harness-architect:** visibilidade do sensor no PR/MR sem ambiente real ([#54](https://github.com/emilianoeloi/apm/issues/54)) ([39fd6ce](https://github.com/emilianoeloi/apm/commit/39fd6cea1486cd55aeae4c027105dd234913e731))
+
 ## [2.4.0](https://github.com/emilianoeloi/apm/compare/v2.3.0...v2.4.0) (2026-11-28)
 
 
