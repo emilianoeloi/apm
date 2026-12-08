@@ -92,6 +92,23 @@ real (previsto ~410 e ~355 linhas de teste, real ~548 e ~614, sem tabela; com ta
 ~510-540 e real ~480, bem mais perto). Avise o humano da estimativa de teste separada da de
 código, para a decisão de dividir ou aceitar o excesso ser informada.
 
+## Testes que fixam contagens e chaves
+
+Antes de fechar o `tasks.md`, procure (grep) os testes existentes que fixam o que a change
+altera: a quantidade de chaves de um objeto, a lista de exports de um módulo, o tamanho de uma
+lista fechada. Cada um vira uma task própria de atualização do teste; sem isso a mudança passa
+nos testes novos e quebra os antigos só na hora de integrar.
+
+Ao descrever na spec ou no design um caractere de controle ou invisível (nulo, tabulação,
+retorno de carro), use o nome ou o código (`U+0000`), nunca o caractere literal: o literal
+corrompe o arquivo e quebra a ferramenta de validação.
+
 ## Entregável
 
 Uma mensagem curta e objetiva com o nome da change, a lista de artefatos criados (caminhos), o resultado de `openspec validate --strict`, as decisões que você tomou sozinho e as perguntas que exigem o humano.
+
+## Estado de módulo tocado
+
+Na análise, liste as variáveis de topo que a mudança lê ou escreve: como nascem, quando são zeradas e o que acontece se o módulo for montado outra vez. Quando a garantia depende desse estado (por exemplo, "voltar sem nova leitura"), ele vira requisito ou cenário, não detalhe de implementação.
+
+Antes de propor um nome novo de função ou constante de topo, procure o nome no módulo inteiro e registre no canvas que não há colisão.
