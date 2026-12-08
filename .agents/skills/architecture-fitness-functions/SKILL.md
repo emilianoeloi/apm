@@ -29,7 +29,7 @@ prática: se a violação pode ser detectada por um grep, um parse de AST, ou
 uma checagem de grafo de dependências — é candidata imediata, não espere a
 segunda violação.
 
-## As 5 famílias de regras mais comuns
+## As 6 famílias de regras mais comuns
 
 1. **Direção de dependência entre camadas** — ex. "domínio não importa
    camada de apresentação". Detector: parse de imports/`import`s do arquivo,
@@ -46,6 +46,11 @@ segunda violação.
 5. **Contrato de saída obrigatório** — ex. "todo agente novo tem um teste de
    schema". Detector: verificar que para cada arquivo novo em `agents/`
    existe um arquivo correspondente em `tests/` que importa o schema.
+6. **Validação duplicada em dois lados** — ex. o mesmo formato validado no cliente e em
+   regras de banco ou no servidor, em linguagens e motores de expressão regular diferentes
+   (classes como `\s` e `\w` mudam de significado entre eles). Detector: teste que extrai o
+   literal da regra do arquivo de regras e roda os mesmos casos de aceite e rejeição contra
+   os dois validadores.
 
 ## Estrutura comum (independente de stack)
 
