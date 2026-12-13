@@ -276,6 +276,14 @@ Aprendido ao instalar este harness num projeto consumidor real (app estático se
 - **Este skill não entrega workflow de CI.** Se o projeto pedir "CI pronto desde o início",
   crie o `.github/workflows/ci.yml` à mão (checagem de sintaxe + `npm test` ou equivalente);
   o `install-dev-harness` só entrega os hooks e o gate de fase.
+- **Repositório novo e vazio: a `main` precisa existir no remoto antes do primeiro PR.** Isso
+  conflita com "nunca fazer push na main" do modo autônomo. Não contorne: pare, registre o
+  bloqueio e peça ao humano para publicar a `main` uma única vez (ou autorizar esse push uma vez).
+- **Os hooks implantados não vão para o git** (ficam no `.gitignore` do apm). Um CI que roda o
+  `gherkin-sensor.py` não o encontra no checkout: clone o pacote do apm numa tag fixa dentro do
+  workflow e rode o sensor a partir desse clone.
+- **Ponha `.harness/` no `.gitignore`.** O estado da fase (`.harness/change-phase.json`) é local;
+  versionado, ele entra no PR por engano e quebra a fase de outra pessoa.
 - **O hook `pre-tool-bash-guard.py` lê o comando inteiro antes de executar.** Um comando
   composto como `phase_cli.py set apply <change> && git commit ...` é bloqueado inteiro na
   fase `proposal`, mesmo que só a segunda metade seja o commit. Declare a fase num comando
