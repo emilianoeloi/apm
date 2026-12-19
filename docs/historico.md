@@ -4,6 +4,25 @@ Registro, onda por onda, do que foi feito, verificado e decidido durante o desen
 
 Para a lista de versões e mudanças por versão, consulte o [CHANGELOG](../CHANGELOG.md). Para as provas em projetos reais, consulte o [roteiro de teste](roteiro-de-teste.md).
 
+## Onda 1 — documentação open source (2026-12-19)
+
+README complementar em inglês e chinês simplificado; README em português preservado e ampliado com screenshot (sem imagem), instalação, fluxo, agentes e avisos. Criados `SECURITY.md` e `CODE_OF_CONDUCT.md`; os três READMEs apontam também para `CONTRIBUTING.md`. Os canais publicados usam o formulário privado de vulnerabilidade do GitHub e o perfil do mantenedor, sem inventar um endereço de e-mail.
+
+### Verificação manual
+
+* Os três idiomas apresentam o mesmo comando `apm install --target claude,copilot`, requisitos, versão de exemplo `v2.5.0`, blocos do fluxo, quatro agentes, avisos e licença MIT.
+* Todos os destinos relativos Markdown e arquivos citados existem; o screenshot está identificado como “sem imagem”. Nenhum recurso novo do pacote é declarado disponível.
+* Os guias de contribuição, segurança e conduta estão ligados na página inicial. Os canais de contato de segurança e conduta não têm SLA publicado.
+* Não foram executados testes de produto: esta onda é exclusivamente documental. Revisão nativa das traduções não foi feita.
+
+### Retrospectiva de skills
+
+* `drive-reader-browser` foi usado para localizar e ler setup/status do Drive; não houve problema identificado nesta leitura.
+* Skills do pacote APM: nenhum necessário para uma alteração documental isolada. `install-dev-harness` e `ci-automerge` não foram usados; o harness já está presente e não foi alterado.
+* Não faltou skill reutilizável. Nenhum skill foi alterado ou publicado.
+
+`CHANGELOG.md` permanece sob controle do release-please. O PR usa `feat(docs):` para registrar esta entrega e acionar o PR automatizado de release depois da integração; conferir a versão e o changelog gerados antes de mesclar esse PR de release. A integração e a publicação continuam sendo decisões humanas.
+
 ## Onda 3, F6 — endurecer o spec-trace (2026-11-21)
 
 Change `endurecer-spec-trace` (follow-up das revisões da F4, fora da spec V2.0), a partir do `main` com o PR #38 mesclado. Sem push; PR e merge são do Elói.

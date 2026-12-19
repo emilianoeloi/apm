@@ -1,9 +1,61 @@
+<div align="center">
+
 # apm
+
+### Lean Inception, Harness e SDLC versionados para agentes de desenvolvimento
+
+🇧🇷 Português | [🇺🇸 English](./README-en.md) | [🇨🇳 简体中文](./README-zh.md)
 
 [![Release](https://img.shields.io/github/v/release/emilianoeloi/apm)](https://github.com/emilianoeloi/apm/releases)
 [![Licença: MIT](https://img.shields.io/badge/licença-MIT-blue.svg)](LICENSE)
 
 Pacote APM (Agent Package Manager) público e genérico, com Lean Inception, Harness e SDLC em skills, agentes e hooks, para qualquer stack (iOS, Rust, JavaScript, Go e outras). É instalado por versão e entregue para `claude` e `copilot`.
+
+</div>
+
+---
+
+## Screenshot
+
+Sem imagem: o APM é um pacote de skills, agentes e hooks, sem uma interface visual própria.
+
+## Como rodar
+
+O comando de instalação é:
+
+```bash
+apm install --target claude,copilot
+```
+
+Declare a versão desejada no `apm.yml` do projeto antes de rodar o comando:
+
+```yaml
+dependencies:
+  apm:
+    - emilianoeloi/apm#v2.5.0
+```
+
+Requisitos: CLI `apm` e Python 3. O CLI `openspec` versão 1 ou maior é necessário para o fluxo de especificação. Revise os hooks antes de aprovar e instalar o pacote: eles são código executável.
+
+## Como usar
+
+O pacote cobre três blocos: **Lean Inception** para estruturar o produto, **Harness** para preparar regras e sensores do projeto, e **SDLC** para planejar, implementar e revisar mudanças. A sessão principal dispara cada agente na ordem apropriada; eles não se chamam entre si. Consulte [o roteiro de teste](docs/roteiro-de-teste.md) para evidências e limitações conhecidas.
+
+| Agente | Papel |
+|---|---|
+| `sdlc-planner` | Cria proposta OpenSpec, análise e REASONS Canvas; não escreve código. |
+| `sdlc-coder` | Implementa a partir do canvas aprovado e executa os sensores configurados. |
+| `sdlc-reviewer` | Confere implementação e testes em modo somente leitura e entrega um veredito. |
+| `sdlc-auditor` | Responde dúvidas e audita conformidade, arquitetura e segurança em modo somente leitura. |
+
+## Avisos
+
+- A instalação entrega hooks executáveis. Leia os scripts antes de usar `apm approve`.
+- O reviewer e o auditor são instruídos e configurados como somente leitura; verifique o `git status` ao final da revisão.
+- O carregamento dos agentes no Copilot real ainda não foi verificado. Os limites e provas disponíveis estão em [docs/roteiro-de-teste.md](docs/roteiro-de-teste.md).
+- Quem usa a linha antiga do pacote deve consultar o [guia de migração](docs/migracao.md).
+
+---
 
 O SDLC do pacote é **verificável**: todo requisito da spec tem um cenário Gherkin conferido por sensor, todo cenário novo tem um teste de aceitação escrito antes do código, e o revisor confere o vínculo entre cenário e teste.
 
@@ -30,7 +82,7 @@ No `apm.yml` do projeto:
 ```yaml
 dependencies:
   apm:
-    - emilianoeloi/apm#v2.0.0
+    - emilianoeloi/apm#v2.5.0
 ```
 
 Depois rode `apm install --target claude,copilot` e commite `apm.yml`, `apm.lock.yaml` e os diretórios implantados. Hooks são código executável: revise os scripts antes de instalar.
@@ -184,7 +236,7 @@ Detalhes (como forçar uma versão, cuidados antes de mesclar e o histórico): [
 
 ## Contribuindo
 
-Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Os testes rodam com `python3 -B -m unittest discover -s tests -t .`.
+Veja [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Os testes rodam com `python3 -B -m unittest discover -s tests -t .`.
 
 ## Licença
 
