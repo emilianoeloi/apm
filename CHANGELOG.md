@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.0](https://github.com/emilianoeloi/apm/compare/v2.5.0...v2.6.0) (2026-12-19)
+
+
+### Features
+
+* **docs:** add open source documentation in three languages ([f6401b9](https://github.com/emilianoeloi/apm/commit/f6401b96f761cbb87c4a2db081254c459ae82a5b))
+
 ## [2.5.0](https://github.com/emilianoeloi/apm/compare/v2.4.0...v2.5.0) (2026-12-08)
 
 
