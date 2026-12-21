@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.7.0](https://github.com/emilianoeloi/apm/compare/v2.6.0...v2.7.0) (2026-12-21)
+
+
+### Features
+
+* **acceptance-from-spec:** seção vermelho verdadeiro contra a casca ([#60](https://github.com/emilianoeloi/apm/issues/60)) ([20ca769](https://github.com/emilianoeloi/apm/commit/20ca769329963618002a77e34cfff94c953874f4))
+* **openspec-workflow:** armadilhas do validate --specs --strict ([#62](https://github.com/emilianoeloi/apm/issues/62)) ([255f50c](https://github.com/emilianoeloi/apm/commit/255f50ceccea359eb7e2b92d03402d7ee880caf1))
+* **sdlc-planner:** modo autônomo e tasks de processo fora do coder ([#61](https://github.com/emilianoeloi/apm/issues/61)) ([eb2304f](https://github.com/emilianoeloi/apm/commit/eb2304ff9f88ec266538030730b07ecea657f8a2))
+
 ## [2.6.0](https://github.com/emilianoeloi/apm/compare/v2.5.0...v2.6.0) (2026-12-19)
 
 
