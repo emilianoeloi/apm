@@ -144,6 +144,19 @@ casos de borda no mesmo parágrafo. Em vez de um requisito longo, separe: a regr
 segundo `### Requirement:` quando o caso de borda for, na prática, outra regra (por exemplo,
 "qual rótulo alimenta este campo" separado de "o campo sempre existe e nunca é undefined").
 
+## Armadilhas que só `openspec validate --specs --strict` pega
+
+A validação da change (`openspec validate <change> --strict`) passa e a das specs principais reprova.
+Rode `openspec validate --specs --strict` depois do `archive` e antes do PR:
+
+- **Purpose "TBD"**: o `openspec archive` de uma capability nova deixa o `## Purpose` como
+  `TBD - created by archiving change ...`, sem avisar. Troque-o na spec principal (veja a seção
+  "Depois do `openspec archive` de uma capability nova").
+- **Requisito com mais de 500 caracteres**: a checagem conta o texto do requisito **antes do bloco
+  `gherkin`** (o parágrafo normativo). Na validação da change o mesmo requisito passa. Antes de arquivar,
+  confira o tamanho desse parágrafo e mova exemplos e casos de borda para `#### Scenario:` ou para outro
+  requisito (veja "Requisitos curtos"). Corrigir depois do `archive` exige editar a spec principal.
+
 ## Cenários Gherkin nas specs
 
 Cada `### Requirement:` novo ou modificado (`ADDED`/`MODIFIED`) traz **um** bloco cercado
