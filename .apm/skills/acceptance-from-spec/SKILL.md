@@ -112,6 +112,18 @@ nem o ligue por `Spec:`. Liste à parte os extras anotados, os herdados (informa
 - **Vermelho de módulo que ainda não existe.** `ERR_MODULE_NOT_FOUND` prova só a ausência do módulo, não a asserção de cada cenário, e criar um stub no projeto é proibido. Para contar falhas por asserção, copie o projeto para uma pasta temporária fora do repositório, ponha lá um módulo descartável cujas funções devolvam `undefined` e rode os testes na cópia: o vermelho vem das asserções, e a cópia some. Relate os dois vermelhos (módulo ausente e por asserção) e diga que o segundo foi na cópia.
 - **Teste que espera "vazio" passa com o stub.** Cenários cujo `Então` é lista vazia, `null` ou mensagem em branco passam mesmo com o stub descartável; eles só provam algo junto com um caso que exija conteúdo. Diga quais passaram no vermelho e por quê.
 
+## Vermelho verdadeiro contra a casca
+
+Teste que só afirma **ausência** ("não há erro", "a lista não contém", "nada foi chamado") passa contra a
+casca vazia (tipo, função ou tela que existem e não fazem nada): o verde não prova o cenário.
+
+- Exija uma **pré-condição que falhe** contra a casca: primeiro afirme que o efeito esperado aconteceu
+  (o item entrou, o evento chegou, o estado mudou) e só depois que o indesejado não aconteceu.
+- Prove o vermelho **por asserção**, nunca por erro de compilação ou símbolo ausente, que derruba o teste
+  de qualquer jeito e esconde se a asserção presta: use a casca mínima numa cópia fora do repositório
+  (no projeto, continua proibida) e relate a mensagem da asserção que falhou.
+- Teste só negativo que passa contra a casca entra no relatório como **fraco**, com a pré-condição que faltou.
+
 ## Migrar testes entre stacks
 
 Quando uma change troca a stack (por exemplo, do framework de testes antigo para o novo) e os títulos de
