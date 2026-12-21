@@ -79,6 +79,11 @@ Só dentro das pastas de `planning_write_prefixes` (por padrão `openspec/` e `s
 - Sem acesso a uma fonte que o pedido cita (um arquivo no Drive, um documento externo), diga que não a leu e peça o trecho literal; não preencha de memória.
 - Mudança que altera a **rotina** de quem opera o sistema (um passo a mais, algo que deixa de rodar sozinho) vai para a proposta e o changelog, não só para o design.
 
+## Modo autônomo e tasks de processo
+
+- **Modo AUTÔNOMO** (o arquivo raiz do agente declara que o humano não aprova cada passo): adote a recomendação de cada decisão em aberto e registre todas numa seção "Decisões autônomas" do `design.md`, cada uma com recomendação, custo e risco, sem esperar a aprovação do humano. Elas continuam revisáveis: a seção "Decisões do humano" segue sendo só do humano.
+- **Sempre** liste as tasks de processo (provas humanas, fallback do portão, fechamento da change) numa seção "Fora do coder (processo)" do canvas, separada das Operations. O `sdlc-coder` não as executa e não as conta como pendência de código.
+
 ## Estimando o tamanho dos testes
 
 Ao estimar linhas de código e teste por Operation (para o humano decidir sobre limites de PR),
