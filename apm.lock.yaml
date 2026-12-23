@@ -522,7 +522,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
+  content_hash: sha256:4decb26ce268884600c395742fa61a87c0dd0784d0ac1183ddd30116d5eff15c
 - kind: project-relative
   target: claude
   value: .claude/skills/spdd-analysis
@@ -1017,7 +1017,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
+  content_hash: sha256:4decb26ce268884600c395742fa61a87c0dd0784d0ac1183ddd30116d5eff15c
 - kind: project-relative
   target: copilot
   value: .agents/skills/spdd-analysis
@@ -1495,7 +1495,7 @@ local_deployed_file_hashes:
   .agents/skills/openspec-sync-specs/SKILL.md: sha256:3b3cfd2a4a4953ab09331c27033a38de20ff0f80b1d5fa0671b89488977d5609
   .agents/skills/openspec-update-change/SKILL.md: sha256:9dc07661d5e13660b903866b3c804f783dd22f54475a486aec71a99998246724
   .agents/skills/openspec-workflow/SKILL.md: sha256:61a5cc8a48e1c60d37197059951ba87f6f225462e9621731b69e726d06fa27c2
-  .agents/skills/skill-retrospective/SKILL.md: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
+  .agents/skills/skill-retrospective/SKILL.md: sha256:4decb26ce268884600c395742fa61a87c0dd0784d0ac1183ddd30116d5eff15c
   .agents/skills/spdd-analysis/SKILL.md: sha256:c82bd487eea70758672b3a1efccfc5bbe7c056009fb35b176dc615495b160e4d
   .agents/skills/spdd-analysis/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .agents/skills/spdd-generate/SKILL.md: sha256:6854af88ecc312c1657ea95d31892311b9bad72a411babffb3868584edfe3e43
@@ -1546,7 +1546,7 @@ local_deployed_file_hashes:
   .claude/skills/openspec-sync-specs/SKILL.md: sha256:3b3cfd2a4a4953ab09331c27033a38de20ff0f80b1d5fa0671b89488977d5609
   .claude/skills/openspec-update-change/SKILL.md: sha256:9dc07661d5e13660b903866b3c804f783dd22f54475a486aec71a99998246724
   .claude/skills/openspec-workflow/SKILL.md: sha256:61a5cc8a48e1c60d37197059951ba87f6f225462e9621731b69e726d06fa27c2
-  .claude/skills/skill-retrospective/SKILL.md: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
+  .claude/skills/skill-retrospective/SKILL.md: sha256:4decb26ce268884600c395742fa61a87c0dd0784d0ac1183ddd30116d5eff15c
   .claude/skills/spdd-analysis/SKILL.md: sha256:c82bd487eea70758672b3a1efccfc5bbe7c056009fb35b176dc615495b160e4d
   .claude/skills/spdd-analysis/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .claude/skills/spdd-generate/SKILL.md: sha256:6854af88ecc312c1657ea95d31892311b9bad72a411babffb3868584edfe3e43
