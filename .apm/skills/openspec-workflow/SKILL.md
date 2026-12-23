@@ -81,6 +81,13 @@ Objetivo: Criar e validar os artefatos de planejamento sem tocar em código de p
    ```
 9. **Fidelidade ao SPDD (`spdd-analysis` e `spdd-reasons-canvas`)**:
    Antes de gerar a análise estratégica e o REASONS Canvas na fase `proposal`, leia integralmente o `SKILL.md` correspondente de cada skill (`spdd-analysis` e `spdd-reasons-canvas`) para preservar sua estrutura canônica — incluindo a preservação verbatim do requisito original na análise e as 7 seções oficiais do Canvas (`Requirements`, `Entities` com `mermaid classDiagram`, `Approach`, `Structure`, `Operations`, `Norms`, `Safeguards`), sem improvisar acrônimos alternativos.
+10. **Etapa com skill se invoca, não se imita**:
+    Cada etapa do fluxo que tem skill (por exemplo, `spdd-analysis`, `spdd-reasons-canvas`, `spdd-generate`, `spdd-sync` e `skill-retrospective`) começa pela invocação dele, mesmo quando a sessão principal faz o papel do planner ou do coder. Sem a ferramenta de skills, leia o `SKILL.md` inteiro e siga-o: isso não é imitar. Escrever o artefato de memória produz um arquivo parecido, que passa no `openspec validate` e só um humano atento percebe. Antes de declarar `apply`, confira cada canvas novo:
+    - nome no formato `<ticket>-<AAAAMMDDHHmm>-[<Tipo>]-<descrição>.md`;
+    - as 7 seções, na ordem;
+    - `Entities` com bloco `mermaid` iniciado por `classDiagram`, não uma lista.
+
+    Se o projeto tem suíte de testes e ainda não faz essa conferência, inclua uma task para criar o teste na fase `apply`. Nunca escreva o teste na fase `proposal`.
 
 ---
 
