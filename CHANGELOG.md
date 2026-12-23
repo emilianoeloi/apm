@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.0](https://github.com/emilianoeloi/apm/compare/v2.7.0...v2.8.0) (2026-12-23)
+
+
+### Features
+
+* **openspec-workflow:** invocar o skill da etapa e conferir o canvas ([#64](https://github.com/emilianoeloi/apm/issues/64)) ([1c5248d](https://github.com/emilianoeloi/apm/commit/1c5248d9615679fcd0cc55047c3af5cf37ac67e0))
+
 ## [2.7.0](https://github.com/emilianoeloi/apm/compare/v2.6.0...v2.7.0) (2026-12-21)
 
 
