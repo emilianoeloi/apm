@@ -111,6 +111,20 @@ O CI **não** deve fazer:
      do sufixo alpha e propõe `2.0.0-alpha.1` ou `1.1.0-alpha.1` em vez de `1.0.0`.
   3. Depois que `v1.0.0` for criada, remova `versioning` e `prerelease-type`.
 
+### Quando o PR de release fica sem checks
+
+Um PR aberto pelo bot com o token padrão do Actions pode ficar sem checks: o GitHub segura os workflows à
+espera de aprovação manual (`action_required`), e o PR aparece como `UNSTABLE`. Isso não é teste falhando.
+
+1. Confirme o motivo: `gh run list --branch <branch-do-bot>`.
+2. Confira se o diff só mexe em versão, manifesto e `CHANGELOG.md`.
+3. Confira se a versão proposta bate com os commits.
+4. Confira se o CI da `main` passou no commit que o PR de release tem como base.
+
+Com os quatro certos, quem publica pode mesclar e registrar que o PR não teve CI próprio. Qualquer outro
+arquivo no diff exige os checks. Se a branch exige checks, aprove os workflows na página do PR; não
+afrouxe a proteção.
+
 ## 5. Testes de guarda da configuração de release
 
 Adicione uma suíte unitária rápida (ex.: `tests/release/test_release_config.py`) que rode no
@@ -138,3 +152,9 @@ CI e proteja os invariantes da configuração:
   `Release-As:` no commit de *squash*.
 - Habilitar auto-merge no PR de release ou editar a versão do manifesto à mão, quebrando a
   sincronia com `.release-please-manifest.json`.
+
+## Repositório com CHANGELOG escrito à mão
+
+Se o CHANGELOG é escrito à mão, o release-please passa a escrevê-lo também. A seção "Não lançado" fica só com o que ainda não saiu; o detalhe de cada onda vai para a versão já lançada depois do primeiro release. Enquanto a seção não for limpa, pode haver entrada duplicada (commit e merge).
+
+Antes do primeiro release, confirme "Allow GitHub Actions to create and approve pull requests" nas configurações do repositório. Escolha o `release-type` pela stack: `node` para pacotes Node, `simple` só quando não há manifesto de linguagem.
