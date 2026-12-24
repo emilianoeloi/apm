@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.1](https://github.com/emilianoeloi/apm/compare/v2.9.0...v2.9.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **install-dev-harness:** harness em worktree funda no Windows ([#68](https://github.com/emilianoeloi/apm/issues/68)) ([797b25d](https://github.com/emilianoeloi/apm/commit/797b25d56ecc2e51ba723d5591b3cbd204d5dd88))
+
 ## [2.9.0](https://github.com/emilianoeloi/apm/compare/v2.8.0...v2.9.0) (2026-12-24)
 
 
