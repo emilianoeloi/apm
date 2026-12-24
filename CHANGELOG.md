@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.0](https://github.com/emilianoeloi/apm/compare/v2.8.0...v2.9.0) (2026-12-24)
+
+
+### Features
+
+* sensor rápido no Stop, armadilhas do apm install e PR de release sem checks ([#66](https://github.com/emilianoeloi/apm/issues/66)) ([8d281d1](https://github.com/emilianoeloi/apm/commit/8d281d102f82768edf05304704a36586b4232702))
+
 ## [2.8.0](https://github.com/emilianoeloi/apm/compare/v2.7.0...v2.8.0) (2026-12-23)
 
 
