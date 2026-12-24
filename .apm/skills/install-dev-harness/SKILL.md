@@ -326,6 +326,9 @@ Aprendido ao instalar o harness num segundo projeto consumidor (app web estátic
 - **CRLF:** com `core.autocrlf=true`, a cópia de trabalho sai em CRLF e testes que cortam código por quebra de linha falham só nessa máquina. No preparo, crie `.gitattributes` com `* text=auto eol=lf`.
 - **Hooks duplicados:** depois do `apm install`, o `.claude/settings.json` pode receber grupos de hook idênticos (mesmo matcher e mesmo comando). Avise e pare. Só com o ok do humano, remova as duplicatas e confira o diff.
 - **Arquivos implantados e troca de branch:** trocar de branch pode apagar do disco arquivos implantados que a outra branch ainda versiona. Depois, rode `apm install` e confira os hooks.
+- **Caminho longo:** o `apm install` pode falhar dentro de uma pasta funda, como uma worktree em `.harness/worktrees/`, com `Filename too long`. Ligue o caminho longo do git só para esse comando, com as variáveis `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=core.longpaths` e `GIT_CONFIG_VALUE_0=true`. Se a limpeza do próprio apm ainda falhar, use uma worktree num caminho curto. Uma letra de unidade criada com `subst` não ajuda: o apm resolve o caminho real. A falha pode deixar uma pasta temporária em `apm_modules/`.
+- **Conexão MCP que o apm não criou:** se já existe uma conexão com o mesmo nome num host, o `apm install` para, devolve os arquivos ao estado anterior e não atualiza os skills. `--force` não resolve. Só com o ok do humano: copie o arquivo para fora do git, remova a conexão antiga e rode de novo.
+- **Token por extenso:** ao criar a conexão MCP, o apm pode gravar o valor do token onde antes havia só o nome da variável de ambiente. Confira, sem mostrar o valor, e garanta que o arquivo está no `.gitignore` antes de qualquer commit.
 - **Fase proposal:** o hook de fase bloqueia `git merge` (inclusive `merge-tree` e `merge-base`). Traga a main com a fase em `apply` ou `done`, ou numa worktree.
 
 ## Atualizar um projeto que versionou os arquivos implantados
@@ -360,6 +363,22 @@ O script roda, em ordem:
 Todos os passos rodam mesmo se um falhar, e o código de saída é diferente de zero se algum falhou. O
 código completo está em `templates/sensors.py.template`; copie para `scripts/harness/sensors.py` e
 ajuste os passos ao projeto (sem front, o passo 3 some sozinho).
+
+## O hook de Stop tem prazo e roda no checkout raiz
+
+- **Separe um sensor rápido.** O hook de Stop tem prazo curto (60 s no pacote). Emulador, navegador e
+  teste de ponta a ponta costumam passar disso. Crie dois comandos: o rápido (tipos, lint, testes
+  unitários e Gherkin) vai no `sensors_command`; o completo roda antes do PR e no CI. Escreva no arquivo
+  raiz do agente qual é qual, para ninguém achar que o rápido basta.
+- **Meça antes de cortar.** Checagens independentes podem rodar em paralelo. Só o que ainda não couber sai
+  do hook.
+- **O hook confere a raiz, não a worktree.** Numa sessão que trabalha em `.harness/worktrees/`, ele pode
+  rodar na pasta onde a sessão abriu. Uma raiz numa branch antiga falha a cada parada, mesmo com a
+  worktree verde. Rode os sensores na worktree, diga ao humano de onde vem a falha e não contorne o hook.
+  A solução é atualizar a raiz, com o ok do humano.
+- **Worktrees dentro do repositório entram na varredura da raiz.** Faça lint, testes e checagem de tipos
+  ignorarem `.harness/`. No ESLint com TypeScript, fixe também o `tsconfigRootDir`; sem isso, cada arquivo
+  da raiz falha com erro de leitura.
 
 ## Armadilhas do gate de fase
 
