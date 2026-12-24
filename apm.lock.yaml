@@ -351,7 +351,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:faf99890826dfdc0296a9b4b137e5d4e8a11576417a4ff9da5acdc21a613bf3f
+  content_hash: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
 - kind: project-relative
   target: claude
   value: .claude/skills/install-dev-harness/templates/CLAUDE.md.template
@@ -846,7 +846,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:faf99890826dfdc0296a9b4b137e5d4e8a11576417a4ff9da5acdc21a613bf3f
+  content_hash: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
 - kind: project-relative
   target: copilot
   value: .agents/skills/install-dev-harness/templates/CLAUDE.md.template
@@ -1484,7 +1484,7 @@ local_deployed_file_hashes:
   .agents/skills/harness-quadrant-process/references/quadrant-doc-template.md: sha256:d78f00562fefba88b9ac6b8f25385c7f0b2b828a4098235539095e92ac1f6ae7
   .agents/skills/harness/SKILL.md: sha256:aeb88fc58d787abede2522fa5609bcb44ef4390b82d1801e19099ed0feaa009c
   .agents/skills/harness/references/dev-harness-kit-export.md: sha256:eb3b27fd4526f2fcaa15f6ae2fc45111a7575cc09ee3f020b524e7adbab4e662
-  .agents/skills/install-dev-harness/SKILL.md: sha256:faf99890826dfdc0296a9b4b137e5d4e8a11576417a4ff9da5acdc21a613bf3f
+  .agents/skills/install-dev-harness/SKILL.md: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
   .agents/skills/install-dev-harness/templates/CLAUDE.md.template: sha256:b31e073bc4f80695bbd9e6afba8b517be3eac4cee2719dd3d0a99a871626d536
   .agents/skills/install-dev-harness/templates/harness.config.json.template: sha256:8444f21dd26a4be25bd79f3d47cc0c0c42e357faba0acfd0a71cdfbc52e196b2
   .agents/skills/install-dev-harness/templates/phase_cli.py: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
@@ -1535,7 +1535,7 @@ local_deployed_file_hashes:
   .claude/skills/harness-quadrant-process/references/quadrant-doc-template.md: sha256:d78f00562fefba88b9ac6b8f25385c7f0b2b828a4098235539095e92ac1f6ae7
   .claude/skills/harness/SKILL.md: sha256:aeb88fc58d787abede2522fa5609bcb44ef4390b82d1801e19099ed0feaa009c
   .claude/skills/harness/references/dev-harness-kit-export.md: sha256:eb3b27fd4526f2fcaa15f6ae2fc45111a7575cc09ee3f020b524e7adbab4e662
-  .claude/skills/install-dev-harness/SKILL.md: sha256:faf99890826dfdc0296a9b4b137e5d4e8a11576417a4ff9da5acdc21a613bf3f
+  .claude/skills/install-dev-harness/SKILL.md: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
   .claude/skills/install-dev-harness/templates/CLAUDE.md.template: sha256:b31e073bc4f80695bbd9e6afba8b517be3eac4cee2719dd3d0a99a871626d536
   .claude/skills/install-dev-harness/templates/harness.config.json.template: sha256:8444f21dd26a4be25bd79f3d47cc0c0c42e357faba0acfd0a71cdfbc52e196b2
   .claude/skills/install-dev-harness/templates/phase_cli.py: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
