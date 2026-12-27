@@ -36,7 +36,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6684ffa7b1adfe46f8e9429c577db8a59706b128e87c26426bc21ede17eb9ef0
+  content_hash: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
 - kind: project-relative
   target: claude
   value: .claude/commands/opsx-apply.md
@@ -216,7 +216,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:325ecf29742a66ec85ba0bc11039bdef88a6223ac00eb6ace11f9b226a6999ab
+  content_hash: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
 - kind: project-relative
   target: claude
   value: .claude/skills/dev-harness-architect
@@ -711,7 +711,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:325ecf29742a66ec85ba0bc11039bdef88a6223ac00eb6ace11f9b226a6999ab
+  content_hash: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
 - kind: project-relative
   target: copilot
   value: .agents/skills/dev-harness-architect
@@ -1188,7 +1188,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6684ffa7b1adfe46f8e9429c577db8a59706b128e87c26426bc21ede17eb9ef0
+  content_hash: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
 - kind: project-relative
   target: copilot
   value: .github/hooks/apm-harness.json
@@ -1475,7 +1475,7 @@ local_deployed_files:
 local_deployed_file_hashes:
   .agents/skills/acceptance-from-spec/SKILL.md: sha256:c542c9dbc21e571746a995a67a202d218c6f8668e5fe697d67aea6f5711b146b
   .agents/skills/architecture-fitness-functions/SKILL.md: sha256:125386113324fd42cb369c00767d961cf8239def9723588b10914f2d42f7f8f2
-  .agents/skills/ci-automerge/SKILL.md: sha256:325ecf29742a66ec85ba0bc11039bdef88a6223ac00eb6ace11f9b226a6999ab
+  .agents/skills/ci-automerge/SKILL.md: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
   .agents/skills/dev-harness-architect/SKILL.md: sha256:780b39fccaad446344f10e23a4a89db58ec12756c099a40b9e89473eab8a38e7
   .agents/skills/dev-harness-architect/reference/harness-model.md: sha256:dec69e4001f697fd334c8c0237f622163462078d96e6f3718d1f93e62e740b59
   .agents/skills/drive-reader-browser/SKILL.md: sha256:77663a22bde197cd39c596e3783c713f616e3a989ecb6100cce55e9bb41ad5af
@@ -1509,7 +1509,7 @@ local_deployed_file_hashes:
   .claude/agents/sdlc-auditor.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
   .claude/agents/sdlc-coder.md: sha256:939e252310c92efa7807ca3b04406aefa6b85ac36e23bf3bb72fba105134722b
   .claude/agents/sdlc-planner.md: sha256:300d5bd4ec6f71e40e9f6c96514cc4fab535315d40123daa56b9e1b8d4d32492
-  .claude/agents/sdlc-reviewer.md: sha256:6684ffa7b1adfe46f8e9429c577db8a59706b128e87c26426bc21ede17eb9ef0
+  .claude/agents/sdlc-reviewer.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .claude/commands/opsx-apply.md: sha256:cc529c6fc803294b6aaa167935edcc6cf29f5d6abfca5745cc6b2b66c52e4d1d
   .claude/commands/opsx-archive.md: sha256:7521ac8904458e2ee287015f009b6f7f5e55ca6b83849920bf2353e443853997
   .claude/commands/opsx-explore.md: sha256:46ed31adf3396460842a383324118e8d220b77fb49471a28a667a8551f3f3232
@@ -1526,7 +1526,7 @@ local_deployed_file_hashes:
   .claude/hooks/apm/.apm/hooks/scripts/stop-sensors.py: sha256:0d4856d982916d10475d67ca26068c79c1336c2c08bebbea760a2f125dc5574e
   .claude/skills/acceptance-from-spec/SKILL.md: sha256:c542c9dbc21e571746a995a67a202d218c6f8668e5fe697d67aea6f5711b146b
   .claude/skills/architecture-fitness-functions/SKILL.md: sha256:125386113324fd42cb369c00767d961cf8239def9723588b10914f2d42f7f8f2
-  .claude/skills/ci-automerge/SKILL.md: sha256:325ecf29742a66ec85ba0bc11039bdef88a6223ac00eb6ace11f9b226a6999ab
+  .claude/skills/ci-automerge/SKILL.md: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
   .claude/skills/dev-harness-architect/SKILL.md: sha256:780b39fccaad446344f10e23a4a89db58ec12756c099a40b9e89473eab8a38e7
   .claude/skills/dev-harness-architect/reference/harness-model.md: sha256:dec69e4001f697fd334c8c0237f622163462078d96e6f3718d1f93e62e740b59
   .claude/skills/drive-reader-browser/SKILL.md: sha256:77663a22bde197cd39c596e3783c713f616e3a989ecb6100cce55e9bb41ad5af
@@ -1560,7 +1560,7 @@ local_deployed_file_hashes:
   .github/agents/sdlc-auditor.agent.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
   .github/agents/sdlc-coder.agent.md: sha256:939e252310c92efa7807ca3b04406aefa6b85ac36e23bf3bb72fba105134722b
   .github/agents/sdlc-planner.agent.md: sha256:300d5bd4ec6f71e40e9f6c96514cc4fab535315d40123daa56b9e1b8d4d32492
-  .github/agents/sdlc-reviewer.agent.md: sha256:6684ffa7b1adfe46f8e9429c577db8a59706b128e87c26426bc21ede17eb9ef0
+  .github/agents/sdlc-reviewer.agent.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .github/hooks/apm-harness.json: sha256:6c7cb7784319d515cfbd646c1509c32a536e2e4409a7126300e6797dd136ae97
   .github/hooks/scripts/apm/.apm/hooks/scripts/_common.py: sha256:c274aa0f7b1539dd07197484c4416cb95e622d13dc7b8618fa6ab3ccfaf6b94f
   .github/hooks/scripts/apm/.apm/hooks/scripts/_gherkin.py: sha256:abc0f5b2eb2f8b190cfca531dbd3dde5b2167000f099c403bc5e1c6eb968ac55
