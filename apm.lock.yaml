@@ -22,7 +22,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  content_hash: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
 - kind: project-relative
   target: claude
   value: .claude/agents/sdlc-planner.md
@@ -157,7 +157,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e9291806e15335c34cf9283494976050f1ce9ea414659a4c826b452246fc500d
+  content_hash: sha256:65fdc7b71dbec6e319004f26698803c758c2c19da227f9125715385fbe8ae5ac
 - kind: project-relative
   target: claude
   value: .claude/hooks/apm/.apm/hooks/scripts/stop-sensors.py
@@ -166,7 +166,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0d4856d982916d10475d67ca26068c79c1336c2c08bebbea760a2f125dc5574e
+  content_hash: sha256:7b8155238634759414c76ed295d43347323f4bedefa1450f4f10f46c774cc5d5
 - kind: project-relative
   target: claude
   value: .claude/skills/acceptance-from-spec
@@ -382,7 +382,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
+  content_hash: sha256:d2c6c7870b47d37426c45fde894fa8daba2f79c7bc30787bede76f8bb58c5794
 - kind: project-relative
   target: claude
   value: .claude/skills/install-dev-harness/templates/sensors.py.template
@@ -904,7 +904,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
+  content_hash: sha256:d2c6c7870b47d37426c45fde894fa8daba2f79c7bc30787bede76f8bb58c5794
 - kind: project-relative
   target: copilot
   value: .agents/skills/install-dev-harness/templates/sensors.py.template
@@ -1228,7 +1228,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  content_hash: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
 - kind: project-relative
   target: copilot
   value: .github/agents/sdlc-planner.agent.md
@@ -1318,7 +1318,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:e9291806e15335c34cf9283494976050f1ce9ea414659a4c826b452246fc500d
+  content_hash: sha256:65fdc7b71dbec6e319004f26698803c758c2c19da227f9125715385fbe8ae5ac
 - kind: project-relative
   target: copilot
   value: .github/hooks/scripts/apm/.apm/hooks/scripts/stop-sensors.py
@@ -1327,7 +1327,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0d4856d982916d10475d67ca26068c79c1336c2c08bebbea760a2f125dc5574e
+  content_hash: sha256:7b8155238634759414c76ed295d43347323f4bedefa1450f4f10f46c774cc5d5
 - kind: project-relative
   target: copilot
   value: .github/prompts/opsx-apply.prompt.md
@@ -1551,7 +1551,7 @@ local_deployed_file_hashes:
   .agents/skills/install-dev-harness/SKILL.md: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
   .agents/skills/install-dev-harness/templates/CLAUDE.md.template: sha256:b31e073bc4f80695bbd9e6afba8b517be3eac4cee2719dd3d0a99a871626d536
   .agents/skills/install-dev-harness/templates/harness.config.json.template: sha256:8444f21dd26a4be25bd79f3d47cc0c0c42e357faba0acfd0a71cdfbc52e196b2
-  .agents/skills/install-dev-harness/templates/phase_cli.py: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
+  .agents/skills/install-dev-harness/templates/phase_cli.py: sha256:d2c6c7870b47d37426c45fde894fa8daba2f79c7bc30787bede76f8bb58c5794
   .agents/skills/install-dev-harness/templates/sensors.py.template: sha256:c41b96f922bf77443c5a6b0f44511e55e5aa9ad412c81828679301b97c956e4a
   .agents/skills/openspec-apply-change/SKILL.md: sha256:3ebe3a76be0c4078dc330b4aff30980eb515c6e8824366246d4ee86daa5c983e
   .agents/skills/openspec-archive-change/SKILL.md: sha256:29f0434179cbc97eda127cbd01ff898534e76126bf8b396d6ea932b554873003
@@ -1573,7 +1573,7 @@ local_deployed_file_hashes:
   .agents/skills/spdd-sync/SKILL.md: sha256:c2f05f038be42c58ff80058c00e5096b0db5a9144ad436a979084964095eebe9
   .agents/skills/spdd-sync/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .claude/agents/sdlc-auditor.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
-  .claude/agents/sdlc-coder.md: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  .claude/agents/sdlc-coder.md: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
   .claude/agents/sdlc-planner.md: sha256:a1acbc7c76f5613f70a7835b1e5cd9b7c6a3c5c905016806ff1eac4f36b2fb68
   .claude/agents/sdlc-reviewer.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .claude/commands/opsx-apply.md: sha256:cc529c6fc803294b6aaa167935edcc6cf29f5d6abfca5745cc6b2b66c52e4d1d
@@ -1588,8 +1588,8 @@ local_deployed_file_hashes:
   .claude/hooks/apm/.apm/hooks/scripts/pre-tool-bash-guard.py: sha256:de9414085402d88aa8d03628b299d90e05344e4ace6319b339a980d1f11ab652
   .claude/hooks/apm/.apm/hooks/scripts/pre-tool-write-guard.py: sha256:b4b769559f947bcf50b400d2cf9e222f459c4d6704eacba8f389913a0cc352fe
   .claude/hooks/apm/.apm/hooks/scripts/session-start.py: sha256:eaab47414f6b8743b644c135849eb8875dc708d44e966759eeb2889480c4a55e
-  .claude/hooks/apm/.apm/hooks/scripts/spec-trace.py: sha256:e9291806e15335c34cf9283494976050f1ce9ea414659a4c826b452246fc500d
-  .claude/hooks/apm/.apm/hooks/scripts/stop-sensors.py: sha256:0d4856d982916d10475d67ca26068c79c1336c2c08bebbea760a2f125dc5574e
+  .claude/hooks/apm/.apm/hooks/scripts/spec-trace.py: sha256:65fdc7b71dbec6e319004f26698803c758c2c19da227f9125715385fbe8ae5ac
+  .claude/hooks/apm/.apm/hooks/scripts/stop-sensors.py: sha256:7b8155238634759414c76ed295d43347323f4bedefa1450f4f10f46c774cc5d5
   .claude/skills/acceptance-from-spec/SKILL.md: sha256:a1ebd12da140e8f7d2a2e3ec28e4199b79cdbf4754c10908abc56b73f4037d1d
   .claude/skills/architecture-fitness-functions/SKILL.md: sha256:d76e8e8c7343ea306193f34a513a8fc064e46e8184cfa00b799aebed638c977f
   .claude/skills/ci-automerge/SKILL.md: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
@@ -1604,7 +1604,7 @@ local_deployed_file_hashes:
   .claude/skills/install-dev-harness/SKILL.md: sha256:62074a6ec30d3320de67f53bb94b01cc8c26a6b9bf4125ea3ff61d8285c1d6e1
   .claude/skills/install-dev-harness/templates/CLAUDE.md.template: sha256:b31e073bc4f80695bbd9e6afba8b517be3eac4cee2719dd3d0a99a871626d536
   .claude/skills/install-dev-harness/templates/harness.config.json.template: sha256:8444f21dd26a4be25bd79f3d47cc0c0c42e357faba0acfd0a71cdfbc52e196b2
-  .claude/skills/install-dev-harness/templates/phase_cli.py: sha256:f72504b8e0523b1b2cd1405f3baeb49a13da4031639be7d61d9ab9da96af02f3
+  .claude/skills/install-dev-harness/templates/phase_cli.py: sha256:d2c6c7870b47d37426c45fde894fa8daba2f79c7bc30787bede76f8bb58c5794
   .claude/skills/install-dev-harness/templates/sensors.py.template: sha256:c41b96f922bf77443c5a6b0f44511e55e5aa9ad412c81828679301b97c956e4a
   .claude/skills/openspec-apply-change/SKILL.md: sha256:3ebe3a76be0c4078dc330b4aff30980eb515c6e8824366246d4ee86daa5c983e
   .claude/skills/openspec-archive-change/SKILL.md: sha256:29f0434179cbc97eda127cbd01ff898534e76126bf8b396d6ea932b554873003
@@ -1626,7 +1626,7 @@ local_deployed_file_hashes:
   .claude/skills/spdd-sync/SKILL.md: sha256:c2f05f038be42c58ff80058c00e5096b0db5a9144ad436a979084964095eebe9
   .claude/skills/spdd-sync/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .github/agents/sdlc-auditor.agent.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
-  .github/agents/sdlc-coder.agent.md: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  .github/agents/sdlc-coder.agent.md: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
   .github/agents/sdlc-planner.agent.md: sha256:a1acbc7c76f5613f70a7835b1e5cd9b7c6a3c5c905016806ff1eac4f36b2fb68
   .github/agents/sdlc-reviewer.agent.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .github/hooks/apm-harness.json: sha256:6c7cb7784319d515cfbd646c1509c32a536e2e4409a7126300e6797dd136ae97
@@ -1636,8 +1636,8 @@ local_deployed_file_hashes:
   .github/hooks/scripts/apm/.apm/hooks/scripts/pre-tool-bash-guard.py: sha256:de9414085402d88aa8d03628b299d90e05344e4ace6319b339a980d1f11ab652
   .github/hooks/scripts/apm/.apm/hooks/scripts/pre-tool-write-guard.py: sha256:b4b769559f947bcf50b400d2cf9e222f459c4d6704eacba8f389913a0cc352fe
   .github/hooks/scripts/apm/.apm/hooks/scripts/session-start.py: sha256:eaab47414f6b8743b644c135849eb8875dc708d44e966759eeb2889480c4a55e
-  .github/hooks/scripts/apm/.apm/hooks/scripts/spec-trace.py: sha256:e9291806e15335c34cf9283494976050f1ce9ea414659a4c826b452246fc500d
-  .github/hooks/scripts/apm/.apm/hooks/scripts/stop-sensors.py: sha256:0d4856d982916d10475d67ca26068c79c1336c2c08bebbea760a2f125dc5574e
+  .github/hooks/scripts/apm/.apm/hooks/scripts/spec-trace.py: sha256:65fdc7b71dbec6e319004f26698803c758c2c19da227f9125715385fbe8ae5ac
+  .github/hooks/scripts/apm/.apm/hooks/scripts/stop-sensors.py: sha256:7b8155238634759414c76ed295d43347323f4bedefa1450f4f10f46c774cc5d5
   .github/prompts/opsx-apply.prompt.md: sha256:606297a1b99418258590e4e3642a46312651b41d26fb3f7bd9b4e50658d7029c
   .github/prompts/opsx-archive.prompt.md: sha256:2898d1ee82fcb51a3b1d6d138eb677ace07aac5389fbab956cb9bac5cbb5d419
   .github/prompts/opsx-explore.prompt.md: sha256:8bb750373850a644a06aea38992b4cda7f8efc4ea2758507c96e14118387159e

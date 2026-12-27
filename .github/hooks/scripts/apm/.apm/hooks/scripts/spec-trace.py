@@ -120,6 +120,8 @@ def read_text(path: Path):
         return None
     flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
     try:
+        if not hasattr(os, "O_NOFOLLOW") and path.is_symlink():  # Windows: a abertura seguiria o link
+            return None
         descriptor = os.open(path, flags)
     except OSError:
         return None

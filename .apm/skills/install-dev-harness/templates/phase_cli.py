@@ -112,4 +112,6 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # console sem UTF-8 (Windows) troca o caractere em vez de quebrar
+        stream.reconfigure(errors="replace")
     raise SystemExit(main(sys.argv))

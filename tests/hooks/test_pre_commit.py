@@ -1,6 +1,7 @@
 """Pre-commit genérico: roda o sensors_command do projeto e nunca trava sem ele."""
 
 import subprocess
+from pathlib import Path
 
 from tests.hooks._util import REPO, ProjectCase
 
@@ -52,11 +53,11 @@ class PreCommitTest(ProjectCase):
         self.assertIn("4", result.stderr)
 
     def test_sensor_roda_na_raiz_mesmo_de_um_subdiretorio(self):
-        self.write_config({"sensors_command": "pwd > cwd.txt"})
+        self.write_config({"sensors_command": self.python_sensor("import os; open('cwd.txt', 'w').write(os.getcwd())")})
         sub = self.root / "a" / "b"
         sub.mkdir(parents=True)
         self.assertEqual(self.commit_hook(cwd=sub).returncode, 0)
-        self.assertEqual((self.root / "cwd.txt").read_text().strip(), str(self.root))
+        self.assertEqual(Path((self.root / "cwd.txt").read_text().strip()).resolve(), self.root)
 
 
 if __name__ == "__main__":

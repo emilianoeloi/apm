@@ -68,6 +68,6 @@ Sem framework de teste definido, o relatório é **BLOQUEADO: ferramenta de test
 
 ## Antes de entregar
 
-1. Depois do verde, rode a checagem de carga e sintaxe que o CI roda (por exemplo, `node --check` em todos os módulos), além da suíte. Testes que leem código como texto não pegam colisão de identificadores: uma variável declarada duas vezes derruba o módulo sem falhar teste.
+1. Depois do verde, rode a checagem de carga e sintaxe que o CI roda (por exemplo, o verificador de sintaxe da linguagem em todos os módulos), além da suíte. Testes que leem código como texto não pegam colisão de identificadores: uma variável declarada duas vezes derruba o módulo sem falhar teste.
 2. Antes de criar função ou constante de topo, procure o nome no arquivo inteiro. Se já existir, escolha outro nome.
 3. No relatório, cite a contagem de falhas do vermelho antes do código e a do verde depois.
