@@ -1,0 +1,53 @@
+---
+name: rust-servico-http
+description: Use ao criar ou revisar um serviço em Rust (API HTTP, ferramenta local) com Cargo. Cobre como fixar a versão da toolchain, o que commitar, o que rodar no CI e o que conferir nas fontes oficiais antes de escolher bibliotecas.
+license: MIT
+metadata:
+  author: Emiliano Barbosa
+  version: "1.0"
+---
+
+# Skill — Serviço em Rust
+
+Regras tiradas da documentação oficial, lida em 2026-12-27. A versão estável muda a cada ciclo:
+confira em <https://blog.rust-lang.org/releases/> antes de fixar uma.
+
+## Toolchain
+
+- `rust-toolchain.toml` na raiz do crate ou do repositório, com a seção `[toolchain]`:
+
+  ```toml
+  [toolchain]
+  channel = "<major.minor.patch>"
+  components = ["rustfmt", "clippy"]
+  profile = "minimal"
+  ```
+
+- `rust-version` em `[package]` declara a versão mínima: só número, sem operador nem sufixo.
+- Fontes: <https://rust-lang.github.io/rustup/overrides.html> e
+  <https://doc.rust-lang.org/cargo/reference/rust-version.html>.
+
+## O que commitar
+
+`Cargo.toml` e `Cargo.lock`. Na dúvida, o guia do Cargo manda commitar o lock:
+<https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html>.
+
+## CI e sensores
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+Rode o Clippy com a mesma toolchain que compila, e trate aviso como erro:
+<https://doc.rust-lang.org/clippy/continuous_integration/index.html>.
+
+## Bibliotecas
+
+A escolha é do projeto e vai num ADR. Antes de adotar, confira na documentação do próprio crate:
+versão atual, `rust-version` exigida, licença e data do último release. Não escreva versão de memória.
+
+## Não coberto
+
+Escolha de framework HTTP e de driver de banco: este skill não recomenda nenhum.
