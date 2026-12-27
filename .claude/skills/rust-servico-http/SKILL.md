@@ -57,6 +57,16 @@ versão atual, `rust-version` exigida, licença e data do último release. Não 
 - No Windows, logo depois de instalar o `rustup`, o `cargo` pode não estar no `PATH` de terminais e
   hooks já abertos; ele fica em `%USERPROFILE%\.cargo\bin`.
 
+## Cuidados ao receber dados
+
+Observados em um serviço com axum, serde e time; confira na versão que você usar.
+
+- O leitor RFC 3339 do `time` aceita separador diferente de `T` entre data e hora. Se o contrato
+  exige `T`, confira à parte.
+- O `serde` aceita uma lista no lugar de uma struct, mesmo com `deny_unknown_fields`.
+- O extrator JSON do axum aceita também `application/*+json`.
+- Limite o corpo por rota (`DefaultBodyLimit`) e converta a recusa para o formato de erro da API.
+
 ## Não coberto
 
 Escolha de framework HTTP e de driver de banco: este skill não recomenda nenhum.

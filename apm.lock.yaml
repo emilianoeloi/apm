@@ -571,7 +571,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:78330dbd8fef6da74742125ad009886457b6491962fc0aec236d2cb8b8aded37
+  content_hash: sha256:67901e9e47d9362cb35beace9c719036d9eed088c007d783278594b3fb363319
 - kind: project-relative
   target: claude
   value: .claude/skills/skill-retrospective
@@ -1147,7 +1147,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:78330dbd8fef6da74742125ad009886457b6491962fc0aec236d2cb8b8aded37
+  content_hash: sha256:67901e9e47d9362cb35beace9c719036d9eed088c007d783278594b3fb363319
 - kind: project-relative
   target: copilot
   value: .agents/skills/skill-retrospective
@@ -1682,7 +1682,7 @@ local_deployed_file_hashes:
   .agents/skills/openspec-update-change/SKILL.md: sha256:9dc07661d5e13660b903866b3c804f783dd22f54475a486aec71a99998246724
   .agents/skills/openspec-workflow/SKILL.md: sha256:4a27cbfb1f42af0c23c40e370eb6161e20d2602f5165c20cf5bf341beb8d7886
   .agents/skills/rn-web-testes-aceitacao/SKILL.md: sha256:6d2da0caf75c48a641b72b17783238a05740675dc69c9eeeada57c9d2056446f
-  .agents/skills/rust-servico-http/SKILL.md: sha256:78330dbd8fef6da74742125ad009886457b6491962fc0aec236d2cb8b8aded37
+  .agents/skills/rust-servico-http/SKILL.md: sha256:67901e9e47d9362cb35beace9c719036d9eed088c007d783278594b3fb363319
   .agents/skills/skill-retrospective/SKILL.md: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
   .agents/skills/spdd-analysis/SKILL.md: sha256:c82bd487eea70758672b3a1efccfc5bbe7c056009fb35b176dc615495b160e4d
   .agents/skills/spdd-analysis/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
@@ -1738,7 +1738,7 @@ local_deployed_file_hashes:
   .claude/skills/openspec-update-change/SKILL.md: sha256:9dc07661d5e13660b903866b3c804f783dd22f54475a486aec71a99998246724
   .claude/skills/openspec-workflow/SKILL.md: sha256:4a27cbfb1f42af0c23c40e370eb6161e20d2602f5165c20cf5bf341beb8d7886
   .claude/skills/rn-web-testes-aceitacao/SKILL.md: sha256:6d2da0caf75c48a641b72b17783238a05740675dc69c9eeeada57c9d2056446f
-  .claude/skills/rust-servico-http/SKILL.md: sha256:78330dbd8fef6da74742125ad009886457b6491962fc0aec236d2cb8b8aded37
+  .claude/skills/rust-servico-http/SKILL.md: sha256:67901e9e47d9362cb35beace9c719036d9eed088c007d783278594b3fb363319
   .claude/skills/skill-retrospective/SKILL.md: sha256:d6046b88233c7557c93cd11407f745d5b9d94e24e28db1f5ec82a0c1ec3b2c11
   .claude/skills/spdd-analysis/SKILL.md: sha256:c82bd487eea70758672b3a1efccfc5bbe7c056009fb35b176dc615495b160e4d
   .claude/skills/spdd-analysis/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
