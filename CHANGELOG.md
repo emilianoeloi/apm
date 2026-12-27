@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.1](https://github.com/emilianoeloi/apm/compare/v2.10.0...v2.10.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* hooks e testes do pacote funcionam no Windows ([#73](https://github.com/emilianoeloi/apm/issues/73)) ([bb9bf0b](https://github.com/emilianoeloi/apm/commit/bb9bf0b520d586dd2414a550e3354b28113f877a))
+
 ## [2.10.0](https://github.com/emilianoeloi/apm/compare/v2.9.1...v2.10.0) (2026-12-27)
 
 
