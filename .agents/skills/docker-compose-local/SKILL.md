@@ -75,6 +75,9 @@ Repita o `up` e confira que o dado continua. De outro aparelho na rede, o IP da 
 - Serviço que não precisa de internet: ponha-o só numa rede `internal: true` e deixe o serviço com
   quem ele fala nas duas redes. A porta publicada segue pela rede normal. Prove de dentro do contêiner
   que a saída falha.
+- App no Compose e testes de aceitação na máquina: o servidor de teste usa porta própria, sem
+  reaproveitar o que já responde (no Playwright, `reuseExistingServer: false`). Senão o teste passa
+  contra o contêiner, com o código antigo.
 - Não use `network_mode: host`: o processo que escuta em `0.0.0.0` ficaria exposto na rede.
 
 ## Não coberto
