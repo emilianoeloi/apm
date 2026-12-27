@@ -54,3 +54,11 @@ escritores esperarem e pode corromper a cópia numa queda. Fonte: <https://www.s
 - O dado continua depois de reabrir o banco, e depois de recriar o contêiner.
 - Uma violação de chave estrangeira falha.
 - A chave de idempotência é uma restrição `UNIQUE`, não só uma checagem no código.
+
+## Durabilidade e idempotência
+
+- Declare `PRAGMA synchronous = FULL;` junto dos outros PRAGMAs quando o último commit não puder se
+  perder; não conte com o padrão.
+- Ao tratar "já existe", distinga o código estendido de `UNIQUE` do de `PRIMARY KEY`: só o da chave
+  de idempotência é repetição; o outro é erro.
+- O teste de chave estrangeira só se aplica a esquema que tenha uma.

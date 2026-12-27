@@ -48,6 +48,15 @@ Rode o Clippy com a mesma toolchain que compila, e trate aviso como erro:
 A escolha é do projeto e vai num ADR. Antes de adotar, confira na documentação do próprio crate:
 versão atual, `rust-version` exigida, licença e data do último release. Não escreva versão de memória.
 
+## Toolchain e imagem de contêiner
+
+- A imagem oficial `rust` pode estar atrás da versão estável. Confira que a tag existe no registro
+  antes de fixar o `channel`.
+- Se a imagem já é da versão certa, não copie o `rust-toolchain.toml` para o build: o `rustup` pode
+  tentar baixar componentes (inferência, não testado).
+- No Windows, logo depois de instalar o `rustup`, o `cargo` pode não estar no `PATH` de terminais e
+  hooks já abertos; ele fica em `%USERPROFILE%\.cargo\bin`.
+
 ## Não coberto
 
 Escolha de framework HTTP e de driver de banco: este skill não recomenda nenhum.
