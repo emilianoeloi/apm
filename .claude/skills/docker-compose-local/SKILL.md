@@ -70,6 +70,8 @@ Repita o `up` e confira que o dado continua. De outro aparelho na rede, o IP da 
 - Sem `curl` na imagem final, dê ao próprio binário um subcomando de saúde e use-o no `healthcheck`.
 - O processo do `CMD` na forma exec é o PID 1: trate o `SIGTERM`, ou o `docker stop` espera o prazo.
 - Fixe `name:` no topo do Compose para o volume ser o mesmo em qualquer pasta ou clone.
+- Com `USER` sem privilégio, algumas ferramentas de Node gravam um temporário ao ler a configuração
+  (o `vite preview`, em `node_modules/.vite-temp`): crie a pasta e entregue a ele no build.
 - Não use `network_mode: host`: o processo que escuta em `0.0.0.0` ficaria exposto na rede.
 
 ## Não coberto

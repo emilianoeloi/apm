@@ -265,7 +265,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:46ac99e0551c348ab53c61b8cdc2236def509988183732469103423176c3eb1e
+  content_hash: sha256:df7edb59db989b0a7bece28d2d81f2861fc876925d5ac5362e4d2c2d9343cfc0
 - kind: project-relative
   target: claude
   value: .claude/skills/drive-reader-browser
@@ -841,7 +841,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:46ac99e0551c348ab53c61b8cdc2236def509988183732469103423176c3eb1e
+  content_hash: sha256:df7edb59db989b0a7bece28d2d81f2861fc876925d5ac5362e4d2c2d9343cfc0
 - kind: project-relative
   target: copilot
   value: .agents/skills/drive-reader-browser
@@ -1662,7 +1662,7 @@ local_deployed_file_hashes:
   .agents/skills/ci-automerge/SKILL.md: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
   .agents/skills/dev-harness-architect/SKILL.md: sha256:f68e387ab85e4b9c56614fd2f218fafe76c3902a28a2d94759ae574645b4bd2a
   .agents/skills/dev-harness-architect/reference/harness-model.md: sha256:dec69e4001f697fd334c8c0237f622163462078d96e6f3718d1f93e62e740b59
-  .agents/skills/docker-compose-local/SKILL.md: sha256:46ac99e0551c348ab53c61b8cdc2236def509988183732469103423176c3eb1e
+  .agents/skills/docker-compose-local/SKILL.md: sha256:df7edb59db989b0a7bece28d2d81f2861fc876925d5ac5362e4d2c2d9343cfc0
   .agents/skills/drive-reader-browser/SKILL.md: sha256:77663a22bde197cd39c596e3783c713f616e3a989ecb6100cce55e9bb41ad5af
   .agents/skills/drive-status/SKILL.md: sha256:8296984fff91135b929b66aff0548093fd6cd747a8b542d49b6acd175010f359
   .agents/skills/harness-quadrant-process/SKILL.md: sha256:f18d14093c38e2386e012d2dec91ae74c6a4080d1b5c583a210ccbe1a9b957aa
@@ -1718,7 +1718,7 @@ local_deployed_file_hashes:
   .claude/skills/ci-automerge/SKILL.md: sha256:c3a9533a22509db662754b838b4566ff2f6bf24912c1540c4c9ad65156b5c594
   .claude/skills/dev-harness-architect/SKILL.md: sha256:f68e387ab85e4b9c56614fd2f218fafe76c3902a28a2d94759ae574645b4bd2a
   .claude/skills/dev-harness-architect/reference/harness-model.md: sha256:dec69e4001f697fd334c8c0237f622163462078d96e6f3718d1f93e62e740b59
-  .claude/skills/docker-compose-local/SKILL.md: sha256:46ac99e0551c348ab53c61b8cdc2236def509988183732469103423176c3eb1e
+  .claude/skills/docker-compose-local/SKILL.md: sha256:df7edb59db989b0a7bece28d2d81f2861fc876925d5ac5362e4d2c2d9343cfc0
   .claude/skills/drive-reader-browser/SKILL.md: sha256:77663a22bde197cd39c596e3783c713f616e3a989ecb6100cce55e9bb41ad5af
   .claude/skills/drive-status/SKILL.md: sha256:8296984fff91135b929b66aff0548093fd6cd747a8b542d49b6acd175010f359
   .claude/skills/harness-quadrant-process/SKILL.md: sha256:f18d14093c38e2386e012d2dec91ae74c6a4080d1b5c583a210ccbe1a9b957aa
