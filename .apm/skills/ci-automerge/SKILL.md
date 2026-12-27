@@ -125,6 +125,21 @@ Com os quatro certos, quem publica pode mesclar e registrar que o PR não teve C
 arquivo no diff exige os checks. Se a branch exige checks, aprove os workflows na página do PR; não
 afrouxe a proteção.
 
+**Alternativa que roda os checks:** quem tem permissão de escrita pode fechar e reabrir o PR de release com a
+própria conta (`gh pr close <n>` e `gh pr reopen <n>`). O evento passa a ser de uma pessoa, e os workflows de
+`pull_request` com o tipo `reopened` rodam. Prefira esse caminho quando o repositório tem CI: um PR verde vale
+mais que a conferência manual.
+
+### Confira se o PR de release já inclui o último merge
+
+O PR de release só se atualiza quando a execução do bot disparada pelo último merge termina. Logo depois do
+merge, a lista de execuções ainda mostra a anterior como concluída, e o PR ainda não traz a última mudança.
+Mesclar nesse intervalo publica uma versão incompleta, e a tag não volta atrás.
+
+1. Procure a execução pelo commit, não pela mais recente: `gh run list --commit <sha-do-merge>`.
+2. Confira no diff do PR de release se o número do último PR liberável aparece no CHANGELOG.
+3. Só então feche e reabra, espere os checks e mescle.
+
 ## 5. Testes de guarda da configuração de release
 
 Adicione uma suíte unitária rápida (ex.: `tests/release/test_release_config.py`) que rode no
