@@ -28,6 +28,11 @@ class ProjectCase(unittest.TestCase):
         text = content if isinstance(content, str) else json.dumps(content)
         (self.root / "harness.config.json").write_text(text, encoding="utf-8")
 
+    def python_sensor(self, source: str) -> str:
+        """Grava um sensor em Python no projeto e devolve o comando: vale em qualquer shell (sh ou cmd)."""
+        (self.root / "sensor.py").write_text(source, encoding="utf-8")
+        return f'"{Path(sys.executable).as_posix()}" sensor.py'
+
     def set_phase(self, phase: str, change: str = "teste") -> None:
         state = self.root / ".harness"
         state.mkdir(exist_ok=True)

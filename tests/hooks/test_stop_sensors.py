@@ -57,7 +57,7 @@ class StopSensorsTest(ProjectCase):
         self.assertEqual(self.stop().returncode, 0)
 
     def test_sensor_roda_na_raiz_do_projeto(self):
-        self.write_config({"sensors_command": "pwd > cwd.txt"})
+        self.write_config({"sensors_command": self.python_sensor("import os; open('cwd.txt', 'w').write(os.getcwd())")})
         result = self.stop()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(Path((self.root / "cwd.txt").read_text().strip()).resolve(), self.root)
@@ -65,20 +65,20 @@ class StopSensorsTest(ProjectCase):
     # --- Sensores com falha bloqueiam o encerramento
 
     def test_sensor_que_falha_bloqueia_e_mostra_a_saida(self):
-        self.write_config({"sensors_command": "echo sensor-quebrou; exit 3"})
+        self.write_config({"sensors_command": self.python_sensor("print('sensor-quebrou'); raise SystemExit(3)")})
         result = self.stop()
         self.assertEqual(result.returncode, 2)
         self.assertIn("sensor-quebrou", result.stderr)
         self.assertIn("3", result.stderr)
 
     def test_saida_do_sensor_em_stderr_tambem_aparece(self):
-        self.write_config({"sensors_command": "echo erro-no-stderr 1>&2; exit 1"})
+        self.write_config({"sensors_command": self.python_sensor("import sys; sys.exit('erro-no-stderr')")})
         result = self.stop()
         self.assertEqual(result.returncode, 2)
         self.assertIn("erro-no-stderr", result.stderr)
 
     def test_saida_enorme_e_cortada_no_final(self):
-        self.write_config({"sensors_command": "python3 -c \"print('x' * 20000); print('FIM-DA-SAIDA')\"; exit 1"})
+        self.write_config({"sensors_command": self.python_sensor("print('x' * 20000); print('FIM-DA-SAIDA'); raise SystemExit(1)")})
         result = self.stop()
         self.assertEqual(result.returncode, 2)
         self.assertIn("FIM-DA-SAIDA", result.stderr)

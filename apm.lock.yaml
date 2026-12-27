@@ -22,7 +22,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  content_hash: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
 - kind: project-relative
   target: claude
   value: .claude/agents/sdlc-planner.md
@@ -1228,7 +1228,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  content_hash: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
 - kind: project-relative
   target: copilot
   value: .github/agents/sdlc-planner.agent.md
@@ -1573,7 +1573,7 @@ local_deployed_file_hashes:
   .agents/skills/spdd-sync/SKILL.md: sha256:c2f05f038be42c58ff80058c00e5096b0db5a9144ad436a979084964095eebe9
   .agents/skills/spdd-sync/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .claude/agents/sdlc-auditor.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
-  .claude/agents/sdlc-coder.md: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  .claude/agents/sdlc-coder.md: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
   .claude/agents/sdlc-planner.md: sha256:a1acbc7c76f5613f70a7835b1e5cd9b7c6a3c5c905016806ff1eac4f36b2fb68
   .claude/agents/sdlc-reviewer.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .claude/commands/opsx-apply.md: sha256:cc529c6fc803294b6aaa167935edcc6cf29f5d6abfca5745cc6b2b66c52e4d1d
@@ -1626,7 +1626,7 @@ local_deployed_file_hashes:
   .claude/skills/spdd-sync/SKILL.md: sha256:c2f05f038be42c58ff80058c00e5096b0db5a9144ad436a979084964095eebe9
   .claude/skills/spdd-sync/agents/openai.yaml: sha256:a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94
   .github/agents/sdlc-auditor.agent.md: sha256:a0bd35b0e19d1a56bed93752164ca35dcf80d092cdd0e62eba61eeaa3c8eda22
-  .github/agents/sdlc-coder.agent.md: sha256:9e973e7e68948624a1fef8681813b759a003f087a5265b60a791fef3b410c1ac
+  .github/agents/sdlc-coder.agent.md: sha256:e6c3a55a803e648c929facebe8c6aedbdc5b83e5cafb5187758edaea3becbb05
   .github/agents/sdlc-planner.agent.md: sha256:a1acbc7c76f5613f70a7835b1e5cd9b7c6a3c5c905016806ff1eac4f36b2fb68
   .github/agents/sdlc-reviewer.agent.md: sha256:2ca3995c1751e4e36f35bfc224fb4b8240dc01afe02b5605f98ef7bbf6a6744c
   .github/hooks/apm-harness.json: sha256:6c7cb7784319d515cfbd646c1509c32a536e2e4409a7126300e6797dd136ae97

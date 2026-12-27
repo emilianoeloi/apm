@@ -330,6 +330,7 @@ class RastroERobustezTest(TraceCase):
         return self.run_script(SCRIPT, "", args=["--root", str(self.root), *args], timeout=10)
 
     # Spec: spec-trace / Busca em arquivos de teste com exclusões / Arquivo trocado por FIFO depois da listagem
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "o sistema não tem FIFO")
     def test_arquivo_trocado_por_fifo_depois_da_listagem(self):
         target = self.put("tests_race.py", "x = 1\n")
         child = (
@@ -365,6 +366,7 @@ class RastroERobustezTest(TraceCase):
         self.assertIsNone(seen["result"])
 
     # Extra (#### Scenario: sem Cenário: no bloco, não exigido): spec-trace / Busca em arquivos de teste com exclusões / Link, FIFO e dispositivo
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "o sistema não tem FIFO")
     def test_fifo_nao_trava_o_script(self):
         self.delta("cap", section("ADDED", requirement("Req", ["Um"])))
         os.mkfifo(self.root / "tests_fifo.py")
