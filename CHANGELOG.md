@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.0](https://github.com/emilianoeloi/apm/compare/v2.9.1...v2.10.0) (2026-12-27)
+
+
+### Features
+
+* PR de release completo e com checks, e pasta de testes no spec-trace ([#70](https://github.com/emilianoeloi/apm/issues/70)) ([11df282](https://github.com/emilianoeloi/apm/commit/11df28267ae144b88f20b1f57c50ea4b164b4d1a))
+
 ## [2.9.1](https://github.com/emilianoeloi/apm/compare/v2.9.0...v2.9.1) (2026-12-24)
 
 
