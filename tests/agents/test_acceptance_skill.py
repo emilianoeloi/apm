@@ -165,7 +165,7 @@ class AfinacaoDoSkillTest(unittest.TestCase):
     # Spec: acceptance-from-spec / Afinação só por adição e dentro do teto / Skill afinado cabe no teto
     def test_skill_afinado_cabe_no_teto(self):
         text = read_skill()
-        self.assertIn('version: "1.1"', text)
+        self.assertIn('version: "1.2"', text)
         self.assert_trechos(text, REQUIRED)  # o REQUIRED antigo continua presente
         self.assertLessEqual(len(text.splitlines()), MAX_LINES)
         for regex in (STACK_TERMS, ORIGIN_TERMS):

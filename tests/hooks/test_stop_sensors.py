@@ -1,7 +1,5 @@
 """Cenários da spec sensor-gate: o Stop só bloqueia quando o sensor do projeto falha."""
 
-import os
-import signal
 import time
 from pathlib import Path
 
@@ -91,18 +89,19 @@ class StopSensorsTest(ProjectCase):
         self.assertIn("tempo", result.stderr.lower())
 
     def test_estouro_do_tempo_nao_deixa_processo_orfao(self):
-        self.write_config({"sensors_command": "sleep 30 & echo $! > filho.pid; wait", "sensors_timeout_seconds": 1})
-        result = self.stop(timeout=20)
+        # O filho herda a saída do sensor e escreve em pulso.txt a cada 0,1 s, por 10 s, enquanto estiver vivo.
+        filho = "import time\nfor _ in range(100):\n    open('pulso.txt', 'a').write('x')\n    time.sleep(0.1)"
+        sensor = self.python_sensor(f"import subprocess, sys; subprocess.run([sys.executable, '-c', {filho!r}])")
+        self.write_config({"sensors_command": sensor, "sensors_timeout_seconds": 2})
+        inicio = time.monotonic()
+        result = self.stop(timeout=25)
+        self.assertLess(time.monotonic() - inicio, 9, "o hook esperou o filho do sensor terminar")
         self.assertEqual(result.returncode, 2)
-        filho = int((self.root / "filho.pid").read_text().strip())
-        for _ in range(20):
-            try:
-                os.kill(filho, 0)
-            except ProcessLookupError:
-                return
-            time.sleep(0.1)
-        os.kill(filho, signal.SIGKILL)
-        self.fail("o processo filho do sensor continuou vivo depois do estouro de tempo")
+        pulso = self.root / "pulso.txt"
+        self.assertTrue(pulso.exists(), "o filho do sensor nem chegou a iniciar")
+        antes = pulso.stat().st_size
+        time.sleep(1)
+        self.assertEqual(pulso.stat().st_size, antes, "o filho do sensor continuou vivo depois do estouro de tempo")
 
     def test_timeout_invalido_usa_o_padrao(self):
         self.write_config({"sensors_command": "exit 0", "sensors_timeout_seconds": "muito"})

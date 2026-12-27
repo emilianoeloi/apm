@@ -56,7 +56,10 @@ class PhaseCliTest(ProjectCase):
         self.assertTrue((self.root / ".harness" / "change-phase.json").exists())
 
     def test_comando_desconhecido(self):
-        self.assertEqual(self.cli("voar").returncode, 2)
+        result = self.cli("voar")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("Comando desconhecido: voar", result.stdout)
+        self.assertNoTraceback(result)
 
 
 if __name__ == "__main__":

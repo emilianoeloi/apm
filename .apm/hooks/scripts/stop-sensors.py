@@ -22,6 +22,7 @@ from _common import cfg_int, cfg_str, load_config, project_root, read_payload, r
 
 DEFAULT_TIMEOUT_SECONDS = 50  # abaixo do timeout de 60 s do registro do hook
 OUTPUT_TAIL_CHARS = 3000
+KILL_TIMEOUT_SECONDS = 5
 
 
 def _tail(text: str) -> str:
@@ -29,13 +30,22 @@ def _tail(text: str) -> str:
 
 
 def _kill_group(process: "subprocess.Popen") -> None:
-    """Mata o sensor e tudo o que ele iniciou; sem grupo de processos (Windows), mata só o processo."""
+    """Mata o sensor e tudo o que ele iniciou: pelo grupo de processos ou, no Windows, pela árvore (taskkill)."""
     try:
         if hasattr(os, "killpg"):
             os.killpg(process.pid, signal.SIGKILL)
-        else:
-            process.kill()
-    except (OSError, ProcessLookupError):
+            return
+        if os.name == "nt":
+            # Antes de matar o shell: sem o pai vivo, o taskkill não acha mais os filhos.
+            subprocess.run(
+                ["taskkill", "/T", "/F", "/PID", str(process.pid)],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=KILL_TIMEOUT_SECONDS,
+            )
+        process.kill()
+    except (OSError, subprocess.SubprocessError):
         pass
 
 
@@ -75,7 +85,10 @@ def main() -> None:
         stdout, stderr = process.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
         _kill_group(process)
-        stdout, stderr = process.communicate()
+        try:
+            stdout, stderr = process.communicate(timeout=KILL_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:  # alguém ainda segura a saída: bloqueia sem ela, nunca trava
+            stdout, stderr = "", ""
         sys.stderr.write(
             f"Sensores excederam o tempo limite de {timeout}s; corrija antes de encerrar.\n"
             f"Comando: {command}\n{_tail((stdout or '') + (stderr or ''))}"
