@@ -132,9 +132,14 @@ faltar, informe ao usuário e pare — não instale ferramentas globais sem pedi
    Se um pacote privado falhar com HTTP 401 mesmo com `gh auth status` válido,
    confira se há um `GITHUB_TOKEN` expirado no ambiente — rodar com
    `unset GITHUB_TOKEN` faz o APM usar a credencial ativa do `gh`.
-   Ao montar o `.gitignore` de artefatos implantados pelo APM, inclua também
-   `.claude/apm-hooks.json` e `.github/hooks/apm-harness.json` além das pastas
-   implantadas (mantendo `.claude/settings.json` versionado no git).
+   Ao montar o `.gitignore` de artefatos implantados pelo APM, inclua
+   `.github/hooks/apm-harness.json` além das pastas implantadas (mantendo
+   `.claude/settings.json` versionado no git). **Não ignore**
+   `.claude/apm-hooks.json`: é ele que diz ao APM quais hooks do
+   `settings.json` são dele. Sem o arquivo no git, o `apm install` num clone
+   novo anexa os hooks outra vez e duplica todos (visto com o APM 0.39.0).
+   Para conferir: clone numa pasta temporária, rode `apm install` e veja se
+   `git diff .claude/settings.json` fica vazio.
 
 4. **Crie o estado do OpenSpec** (só `openspec/`; os comandos já vieram do APM):
    ```bash
