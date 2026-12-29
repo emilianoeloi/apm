@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/emilianoeloi/apm/compare/v2.10.2...v2.11.0) (2026-12-29)
+
+
+### Features
+
+* **skills:** rust-servico-http, sqlite-app-local e docker-compose-local ([#75](https://github.com/emilianoeloi/apm/issues/75)) ([de6b5da](https://github.com/emilianoeloi/apm/commit/de6b5da089bbaf94322605d9a860170d57655eb5))
+
 ## [2.10.2](https://github.com/emilianoeloi/apm/compare/v2.10.1...v2.10.2) (2026-12-29)
 
 
