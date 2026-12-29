@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.2](https://github.com/emilianoeloi/apm/compare/v2.10.1...v2.10.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **install-dev-harness:** versionar .claude/apm-hooks.json para não duplicar hooks ([#76](https://github.com/emilianoeloi/apm/issues/76)) ([f74d9bf](https://github.com/emilianoeloi/apm/commit/f74d9bfae8532b8bf7bbba3fe3e314b60977f306))
+
 ## [2.10.1](https://github.com/emilianoeloi/apm/compare/v2.10.0...v2.10.1) (2026-12-27)
 
 
